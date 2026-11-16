@@ -1,0 +1,6 @@
+# Dependencies ko ignore karta hai
+node_modules/
+
+# Environment files ko ignore karta hai
+.env
+.env.*
