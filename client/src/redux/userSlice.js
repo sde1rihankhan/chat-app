@@ -3,8 +3,8 @@ import { createSlice } from "@reduxjs/toolkit";
 const userSlice = createSlice({
     name:"user",
     initialState:{
-        userData:null
-        // profileData:null
+        userData:null,
+        otherUser:null
     },
     reducers:{
         // reducers ka name setUserdata ab setUserdata funtion userdata ko change kare ga
@@ -12,9 +12,12 @@ const userSlice = createSlice({
         // action agar setUserdata() ke ander koi data hai to us ko userData ke ander dalna
         setUserData:(state, action)=>{
             state.userData = action.payload.user
+        },
+        setOtherUser:(state, action)=>{
+            state.otherUser = action.payload
         }
     }
 })
 
-export const {setUserData} = userSlice.actions
+export const {setUserData, setOtherUser} = userSlice.actions
 export default userSlice.reducer

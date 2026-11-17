@@ -141,14 +141,10 @@ export const editProfile = async (req, resp) => {
       updateData.image = imageUrl;
     }
 
-    const user = await User.findByIdAndUpdate(
-      req.userId,
-      updateData,
-      {
-        returnDocument: "after",
-        runValidators: true,
-      }
-    ).select("-password");
+    const user = await User.findByIdAndUpdate(req.userId, updateData, {
+      returnDocument: "after",
+      runValidators: true,
+    }).select("-password");
 
     if (!user) {
       return resp.status(404).json({
@@ -160,7 +156,6 @@ export const editProfile = async (req, resp) => {
       message: "Profile updated successfully",
       user,
     });
-
   } catch (error) {
     return resp.status(500).json({
       message: error.message,
@@ -194,3 +189,17 @@ export const editProfile = async (req, resp) => {
 //     });
 //   }
 // };
+
+export const getOtherUsers = async (req, resp) => {
+  try {
+    const users = await User.find({
+      _id: { $ne: req.userId },
+    }).select("-password");
+
+    return resp.status(200).json(users);
+  } catch (error) {
+    return resp.status(500).json({
+      message: error.message,
+    });
+  }
+};
