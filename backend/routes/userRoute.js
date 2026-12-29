@@ -5,6 +5,7 @@ import {
   getOtherUsers,
   login,
   logOut,
+  search,
   signUp,
 } from "../controllers/userController.js";
 import { isAuthenticated } from "../middlewares/isAuthenticated.js";
@@ -23,5 +24,6 @@ userRouter.put(
   editProfile
 );
 userRouter.get("/othersUser", isAuthenticated, getOtherUsers);
+userRouter.get("/search", isAuthenticated, search);
 
 export default userRouter;

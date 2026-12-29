@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
-import { setUserData } from "../redux/userSlice";
+import { setSelectedUser, setUserData } from "../redux/userSlice";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -13,7 +13,7 @@ const Login = () => {
     email: "",
     password: "",
   });
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const dispatch = useDispatch();
   // const { userData } = useSelector((state) => state.user);
   //useSelector ka use userData me se data lene ke liye
@@ -32,17 +32,22 @@ const Login = () => {
 
     try {
       setLoading(true);
-      const resp = await axios.post(
-        `${import.meta.env.VITE_URL}/api/user/login`,
-        fromdata,
-        { headers: { "Content-Type": "application/json" } }
-      ); // JSON body specify karo.
+      const resp = await axios.post( // Login request bhejo
+        `${import.meta.env.VITE_URL}/api/user/login`, // Login endpoint
+        fromdata, // Email aur password
+        { // Request options
+          headers: { "Content-Type": "application/json" }, // JSON body
+          withCredentials: true, // Cross-origin auth cookie allow karo
+        } // Options end
+      ); // Request end
+       // JSON body specify karo.
 
       if (resp.data) {
         setFromdata({email:"",password:""})
         // dispatch ka matlab hai data dalna
         //setUserData reducer hai or is ke ander data dal diya ab wo data userdata ke ander dal dega
         dispatch(setUserData(resp.data));
+        dispatch(setSelectedUser(null));
         setError("");
         // navigate("/homepage");
       }

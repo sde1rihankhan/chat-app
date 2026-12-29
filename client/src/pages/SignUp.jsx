@@ -52,7 +52,7 @@ const SignUp = () => {
         setFromData({userName:"",email:"",password:""})
         toast.success("Signup successfully");
         setError("");
-        navigate("/login");
+        navigate("/profile");
       }
     } catch (error) {
       console.log(error);

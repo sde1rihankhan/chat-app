@@ -203,3 +203,27 @@ export const getOtherUsers = async (req, resp) => {
     });
   }
 };
+
+export const search = async (req, resp) => {
+  try {
+    let { query } = req.query;
+    if (!query) {
+      return resp.status(400).json({
+        message: "query is required",
+      });
+    }
+    
+    let users = await User.find({
+      $or: [
+        { name: { $regex: query, $options: "i" } },
+        { userName: { $regex: query, $options: "i" } },
+      ],
+    });
+
+    return resp.status(200).json(users)
+  } catch (error) {
+    return resp.status(500).json({
+      message: `search user error ${error.message}`,
+    });
+  }
+};

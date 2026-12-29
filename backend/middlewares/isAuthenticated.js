@@ -12,7 +12,6 @@ export const isAuthenticated = async (req, resp, next) => {
       });
     }
     const verifyToken = jwt.verify(authHeader, process.env.JWT_SECRET); // Cookie token verify karo.
-    console.log(verifyToken);
     req.userId = verifyToken.userId
     next()
     

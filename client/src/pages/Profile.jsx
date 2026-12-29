@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { setUserData } from "../redux/userSlice";
+
 const Profile = () => {
   const { userData } = useSelector((state) => state.user);
   const navigate = useNavigate();
@@ -54,11 +55,11 @@ const Profile = () => {
         formdata,
         { withCredentials: true }
       );
-
       // console.log("Updated API Data:", result.data);
       // console.log("Updated Name:", result.data.user?.image);
       // console.log("Updated Name:", result.data.user?.name);
       // console.log("Updated Name:", result.data.user.name);
+      navigate("/")
       dispatch(setUserData(result.data));
     } catch (error) {
       console.log(error);
