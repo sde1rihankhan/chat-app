@@ -13,7 +13,7 @@ app.use(
   cors({
    // Deployed frontend ko backend API call karne ki permission dein.
    // Agar authentication cookies use hoti hain to credentials allow karein.
-    origin: "http://chat-app-b9q9.vercel.app/login",
+    origin: "https://chat-app-b9q9-xp47zbefr-sde1rihankhans-projects.vercel.app",
     credentials: true,
   })
 );
