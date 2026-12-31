@@ -29,7 +29,7 @@ await connectDB()
 
 const PORT = process.env.PORT || 8000; // .env mein PORT na ho to 5000 use karo.
 server.listen(PORT, () => { // Express server ko is port par start karo.
-  console.log(`Server running at http://localhost:${PORT}`); // URL terminal mein dikhao.
+  console.log(`Server running at ${PORT}`); // URL terminal mein dikhao.
 }); // Listen callback close karo.
 
 
