@@ -38,7 +38,8 @@ export const signUp = async (req, resp) => {
     resp.cookie("token", token, {
       httpOnly: true,
       maxAge: 7 * 24 * 60 * 60 * 1000,
-      
+      sameSite: "none", // Cross-site requests mein cookie allow karta hai.
+      secure: true, // Cookie sirf HTTPS par send hoti hai.
     });
 
     await resp.status(201).json(user);
