@@ -38,8 +38,8 @@ export const signUp = async (req, resp) => {
     resp.cookie("token", token, {
       httpOnly: true,
       maxAge: 7 * 24 * 60 * 60 * 1000,
-      sameSite: "strict",
-      secure: true,
+      sameSite: "none", // Cross-site requests mein cookie allow karta hai.
+      secure: true, // Cookie sirf HTTPS par send hoti hai.
     });
 
     await resp.status(201).json(user);
@@ -78,8 +78,8 @@ export const login = async (req, resp) => {
     resp.cookie("token", token, {
       httpOnly: true,
       maxAge: 7 * 24 * 60 * 60 * 1000,
-      sameSite: "strict",
-      secure: true,
+      sameSite: "none", // Cross-site requests mein cookie allow karta hai.
+      secure: true, // Cookie sirf HTTPS par send hoti hai.
     });
 
     await resp.status(200).json(user);
