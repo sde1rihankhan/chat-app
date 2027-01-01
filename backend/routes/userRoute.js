@@ -15,7 +15,7 @@ const userRouter = express.Router();
 
 userRouter.post("/signup", signUp);
 userRouter.post("/login", login);
-userRouter.get("/logout", logOut);
+userRouter.post("/logout", logOut);
 userRouter.get("/currentUser", isAuthenticated, getCurrentUser);
 userRouter.put(
   "/profile",

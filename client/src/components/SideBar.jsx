@@ -24,7 +24,7 @@ const SideBar = () => {
 
   const handleLogOut = async () => {
     try {
-      await axios.get(`${import.meta.env.VITE_URL}/api/user/logout`, {
+      await axios.post(`${import.meta.env.VITE_URL}/api/user/logout`, {
         withCredentials: true,
       });
 
