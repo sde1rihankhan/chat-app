@@ -92,7 +92,13 @@ export const login = async (req, resp) => {
 
 export const logOut = async (req, resp) => {
   try {
-    resp.clearCookie("token");
+    resp.clearCookie("token", { // Token cookie expire karo.
+      httpOnly: true, // Login wali cookie ki setting match karo.
+      sameSite: "none", // Cross-site cookie ke liye.
+      secure: true, // HTTPS ke liye.
+      path: "/", // Login wali cookie ka path match hona chahiye.
+    }); // Login mein domain set hai toh wahi domain yahan bhi add karo.
+    
     return resp.status(200).json({
       message: "User logout successfully",
     });
