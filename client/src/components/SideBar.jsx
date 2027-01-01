@@ -155,7 +155,7 @@ const SideBar = () => {
 
               {otherUser.map(
                 (user) =>
-                  onlineUsers.includes(user._id) && (
+                  onlineUsers?.includes(user._id) && (
                     <div
                       onClick={() => dispatch(setSelectedUser(user))}
                       className="relative rounded-full shadow-gray-500 shadow-lg mt-3"
@@ -208,7 +208,7 @@ const SideBar = () => {
                   src={user.image || userdp}
                   alt=""
                 />
-                {onlineUsers.includes(user._id) && (
+                {onlineUsers?.includes(user._id) && (
                   <span className="w-3.5 h-3.5 rounded-full bg-[#3aff20] absolute bottom-1 right-[-1px] shadow-gray-500 shadow-md"></span>
                 )}
               </div>
