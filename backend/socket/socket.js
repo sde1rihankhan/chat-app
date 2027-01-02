@@ -7,7 +7,7 @@ let app = express();
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: "http://chat-app-b9q9.vercel.app/login",
+    origin: "http://chat-app-b9q9.vercel.app",
   },
 });
 
