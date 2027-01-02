@@ -17,34 +17,35 @@ const App = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    if (!userData?._id) return; // ID aane tak connection na banayein
-
-    if (userData) {
-      const socketio = io(import.meta.env.VITE_URL, {
-        // Backend se connect karein
-        query: { userId: userData._id }, // Handshake mein user ID bhejein
-      });
-
-      dispatch(setSocket(socketio));
-
-      socketio.on("getOnlineUsers", (users) => {
-        console.log(users);
-        dispatch(setOnlineUsers(users));
-      });
-
-      // socket.on("hello", (mess)=>{
-      //   console.log(mess);
-      // })
-
-      return () => socketio.disconnect(); // Cleanup par connection band karein
-      
-    } else {
-      if(socket){
-        socket.close(),
-        dispatch(setSocket(null))
-      }
-    }
-  }, [userData?._id]); // ID badalne par effect dobara chalayein
+    if (!userData?._id) return;
+  
+    const socketio = io(import.meta.env.VITE_URL, {
+      path: "/api/socket-io/socket.io",
+      transports: ["websocket"],
+      query: {
+        userId: userData._id,
+      },
+    });
+  
+    dispatch(setSocket(socketio));
+  
+    socketio.on("connect", () => {
+      console.log("Socket connected:", socketio.id);
+    });
+  
+    socketio.on("connect_error", (error) => {
+      console.log("Socket error:", error.message);
+    });
+  
+    socketio.on("getOnlineUsers", (users) => {
+      dispatch(setOnlineUsers(users));
+    });
+  
+    return () => {
+      socketio.disconnect();
+      dispatch(setSocket(null));
+    };
+  }, [userData?._id, dispatch]);// ID badalne par effect dobara chalayein
 
   //   backend  me userId undefined kyu aa rahi hai
 
