@@ -24,16 +24,21 @@ const SideBar = () => {
 
   const handleLogOut = async () => {
     try {
-      await axios.post(`${import.meta.env.VITE_URL}/api/user/logout`, {
-        withCredentials: true,
-      });
-
+      await axios.post(
+        `${import.meta.env.VITE_URL}/api/user/logout`,
+        {},
+        {
+          withCredentials: true,
+        }
+      );
+  
       dispatch(setUserData(null));
       dispatch(setOtherUser([]));
-
+      dispatch(setSelectedUser(null));
+  
       navigate("/login", { replace: true });
     } catch (error) {
-      console.log(error);
+      console.log("Logout error:", error);
     }
   };
 
